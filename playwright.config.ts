@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { environment } from './config/environment';
 
 export default defineConfig({
   testDir: './tests',
@@ -12,7 +13,7 @@ export default defineConfig({
     timeout: 10 * 1000,
   },
   use: {
-    baseURL: 'https://automationexercise.com',
+    baseURL: environment.baseUrl,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

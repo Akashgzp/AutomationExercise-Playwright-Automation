@@ -1,14 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
 test.describe('Homepage Smoke Test', () => {
   test('should open AutomationExercise homepage and verify title and main navigation', async ({ page }) => {
-    await page.goto('/');
+    const homePage = new HomePage(page);
 
-    // Verify page title
-    await expect(page).toHaveTitle(/Automation Exercise/);
-
-    // Verify key user-facing navigation elements
-    await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Signup / Login' })).toBeVisible();
+    await homePage.goto();
+    await homePage.verifyPageTitle();
+    await homePage.verifyMainNavigationVisible();
   });
 });

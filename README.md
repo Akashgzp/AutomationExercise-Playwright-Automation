@@ -39,3 +39,10 @@ Automated end-to-end test suite for [AutomationExercise](https://automationexerc
   ```bash
   npm run report
   ```
+
+  ## Project Architecture & Folder Responsibilities
+- `config/` — Centralizes environment values (e.g., `baseUrl`) so URLs are not scattered in tests.
+- `pages/` — Contains Page Object classes (`HomePage.ts`) with locators and reusable UI actions.
+- `tests/` — Contains test specs (`homepage.smoke.spec.ts`) focusing on test flow and assertions.
+- `playwright.config.ts` — Configures test runner settings, reporters, timeouts, and browser projects.
+
