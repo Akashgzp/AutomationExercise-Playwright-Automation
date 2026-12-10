@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 
 export class HomePage {
   readonly page: Page;
@@ -15,12 +15,7 @@ export class HomePage {
     await this.page.goto('/');
   }
 
-  async verifyPageTitle(): Promise<void> {
-    await expect(this.page).toHaveTitle(/Automation Exercise/);
-  }
-
-  async verifyMainNavigationVisible(): Promise<void> {
-    await expect(this.homeLink).toBeVisible();
-    await expect(this.signupLoginLink).toBeVisible();
+  async getTitle(): Promise<string> {
+    return this.page.title();
   }
 }

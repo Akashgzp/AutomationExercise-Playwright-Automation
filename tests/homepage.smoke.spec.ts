@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 
 test.describe('Homepage Smoke Test', () => {
@@ -6,7 +6,9 @@ test.describe('Homepage Smoke Test', () => {
     const homePage = new HomePage(page);
 
     await homePage.goto();
-    await homePage.verifyPageTitle();
-    await homePage.verifyMainNavigationVisible();
+
+    await expect(page).toHaveTitle(/Automation Exercise/);
+    await expect(homePage.homeLink).toBeVisible();
+    await expect(homePage.signupLoginLink).toBeVisible();
   });
 });

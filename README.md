@@ -46,3 +46,10 @@ Automated end-to-end test suite for [AutomationExercise](https://automationexerc
 - `tests/` — Contains test specs (`homepage.smoke.spec.ts`) focusing on test flow and assertions.
 - `playwright.config.ts` — Configures test runner settings, reporters, timeouts, and browser projects.
 
+## Setup Instructions
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Akashgzp/AutomationExercise-Playwright-Automation.git
+   cd AutomationExercise-Playwright-Automation
+   ```
+
