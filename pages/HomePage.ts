@@ -1,21 +1,17 @@
 import { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class HomePage {
-  readonly page: Page;
+export class HomePage extends BasePage {
   readonly homeLink: Locator;
   readonly signupLoginLink: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.homeLink = page.getByRole('link', { name: 'Home' });
     this.signupLoginLink = page.getByRole('link', { name: 'Signup / Login' });
   }
 
-  async goto(): Promise<void> {
-    await this.page.goto('/');
-  }
-
-  async getTitle(): Promise<string> {
-    return this.page.title();
+  async open(): Promise<void> {
+    await this.navigateTo('/');
   }
 }

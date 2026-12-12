@@ -41,10 +41,12 @@ Automated end-to-end test suite for [AutomationExercise](https://automationexerc
   npm run report
   ```
 
-  ## Project Architecture & Folder Responsibilities
+## Project Architecture & Folder Responsibilities
 - `config/` — Centralizes environment values (e.g., `baseUrl`) so URLs are not scattered in tests.
-- `pages/` — Contains Page Object classes (`HomePage.ts`) with locators and reusable UI actions.
-- `tests/` — Contains test specs (`homepage.smoke.spec.ts`) focusing on test flow and assertions.
+- `fixtures/` — Extends Playwright's built-in `test` with typed Page Object fixtures (`test-fixtures.ts`) for clean dependency injection.
+- `pages/` — Contains `BasePage.ts` (shared page navigation/state helpers) and specific Page Object classes (`HomePage.ts`) with locators and UI actions.
+- `tests/` — Contains test specs (`homepage.smoke.spec.ts`) focusing on test flow, fixture usage, and assertions.
 - `playwright.config.ts` — Configures test runner settings, reporters, timeouts, and browser projects.
+
 
 

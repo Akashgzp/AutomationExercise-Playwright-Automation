@@ -1,11 +1,8 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
+import { test, expect } from '../fixtures/test-fixtures';
 
 test.describe('Homepage Smoke Test', () => {
-  test('should open AutomationExercise homepage and verify title and main navigation', async ({ page }) => {
-    const homePage = new HomePage(page);
-
-    await homePage.goto();
+  test('should open AutomationExercise homepage and verify title and main navigation', async ({ page, homePage }) => {
+    await homePage.open();
 
     await expect(page).toHaveTitle(/Automation Exercise/);
     await expect(homePage.homeLink).toBeVisible();
