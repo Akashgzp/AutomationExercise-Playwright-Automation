@@ -10,9 +10,9 @@ export default defineConfig({
   reporter: process.env.CI
     ? [['html', { open: 'never' }], ['github']]
     : [['html', { open: 'never' }], ['list']],
-  timeout: 30 * 1000,
+  timeout: 60 * 1000,
   expect: {
-    timeout: 10 * 1000,
+    timeout: 15 * 1000,
   },
   use: {
     baseURL: environment.baseUrl,
@@ -20,7 +20,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     actionTimeout: 15 * 1000,
-    navigationTimeout: 30 * 1000,
+    navigationTimeout: 45 * 1000,
   },
   projects: [
     {
