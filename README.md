@@ -23,7 +23,7 @@ End-to-end test framework built with **Playwright** and **TypeScript** for [Auto
 - `config/environment.ts` centralizes the application URL using `BASE_URL` with a fallback default (`https://automationexercise.com`).
 - To target a different environment locally:
   ```powershell
-  \$env:BASE_URL="https://automationexercise.com"; npm test
+  $env:BASE_URL="https://automationexercise.com"; npm test
   ```
 
 
