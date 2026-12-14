@@ -10,7 +10,7 @@ End-to-end test framework built with **Playwright** and **TypeScript** for [Auto
 ## Setup Instructions
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Akashgzp/AutomationExercise-Playwright-Automation.git
    cd AutomationExercise-Playwright-Automation
    ```
 2. Install dependencies and browsers:
@@ -23,7 +23,7 @@ End-to-end test framework built with **Playwright** and **TypeScript** for [Auto
 - `config/environment.ts` centralizes the application URL using `BASE_URL` with a fallback default (`https://automationexercise.com`).
 - To target a different environment locally:
   ```powershell
-  \$env:BASE_URL="https://automationexercise.com"; npm test
+  $env:BASE_URL="https://automationexercise.com"; npm test
   ```
 
 ## Running Tests & Tag Selection
