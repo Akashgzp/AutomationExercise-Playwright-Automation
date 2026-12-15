@@ -1,6 +1,6 @@
 # AutomationExercise Playwright TypeScript Suite
 
-End-to-end test framework built with **Playwright** and **TypeScript** for [AutomationExercise](https://automationexercise.com).
+End-to-end test framework built with **Playwright** and **TypeScript** for AutomationExercise.
 
 ## Prerequisites
 - **Node.js** (v20+)
@@ -20,16 +20,21 @@ End-to-end test framework built with **Playwright** and **TypeScript** for [Auto
    ```
 
 ## Environment Configuration
-- `config/environment.ts` centralizes the application URL using `BASE_URL` with a fallback default (`https://automationexercise.com`).
+- `config/environment.ts` centralizes the application URL using `BASE_URL` with a fallback default (`https://www.automationexercise.com`).
 - To target a different environment locally:
   ```powershell
-  $env:BASE_URL="https://automationexercise.com"; npm test
+  $env:BASE_URL="https://www.automationexercise.com"; npm test
   ```
 
+## Test Design & Data-Driven Approach
+- **Scenario Matrix:** Signup and Login flows are structured around positive navigation, negative validation (missing fields, invalid credentials, malformed emails), and safe Step 1 unique lead initiation.
+- **Typed Datasets (`test-data/auth.data.ts`):** Test inputs and expected error states are isolated from spec files using TypeScript interfaces (`LoginValidationCase`, `SignupValidationCase`) and native JavaScript uniqueness (`createUniqueSignupLead()`), avoiding hardcoded personal credentials or third-party data generators.
+- **Parameterization (`tests/auth.spec.ts`):** Uses Playwright's native `for...of` loop pattern to generate independent, descriptive test cases per dataset while keeping all assertions strictly in the test layer.
 
 ## Running Tests & Tag Selection
 - **Run full test suite:** `npm test`
 - **Run smoke-tagged tests only (`@smoke`):** `npm run test:smoke` (or `npx playwright test --grep @smoke`)
+- **Run authentication data-driven tests only (`@auth`):** `npm run test:auth` (or `npx playwright test --grep @auth`)
 - **Run on Chromium only:** `npm run test:chromium`
 - **Run in headed mode:** `npm run test:headed`
 
@@ -41,8 +46,11 @@ End-to-end test framework built with **Playwright** and **TypeScript** for [Auto
 
 ## Project Structure
 - `config/environment.ts` — Typed environment settings (`baseUrl`).
-- `fixtures/test-fixtures.ts` — Typed Playwright fixtures injecting Page Objects.
+- `fixtures/test-fixtures.ts` — Typed Playwright fixtures injecting `HomePage` and `AuthPage`.
 - `pages/BasePage.ts` — Shared navigation, title, and URL helpers.
-- `pages/HomePage.ts` — Homepage locators and actions.
-- `tests/homepage.smoke.spec.ts` — `@smoke`-tagged test specs and assertions.
+- `pages/HomePage.ts` — Homepage locators and navigation actions.
+- `pages/AuthPage.ts` — Signup and Login locators, form submission actions, and HTML5 validation helpers.
+- `test-data/auth.data.ts` — Typed positive/negative datasets and dynamic unique signup lead generator.
+- `tests/homepage.smoke.spec.ts` — `@smoke`-tagged homepage test specs.
+- `tests/auth.spec.ts` — `@auth`-tagged data-driven Signup and Login test specs.
 - `playwright.config.ts` — Runner timeouts, retries, reporters, and browser setup.

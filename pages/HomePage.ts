@@ -14,4 +14,8 @@ export class HomePage extends BasePage {
   async open(): Promise<void> {
     await this.navigateTo('/');
   }
+
+  async goToSignupLogin(): Promise<void> {
+    await this.signupLoginLink.click();
+  }
 }
