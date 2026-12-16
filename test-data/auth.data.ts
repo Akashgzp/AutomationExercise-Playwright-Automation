@@ -15,6 +15,27 @@ export interface SignupValidationCase {
   expectedErrorType: 'missing-name' | 'missing-email' | 'malformed-email';
 }
 
+export interface RegistrationProfile {
+  name: string;
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  address: string;
+  country: string;
+  state: string;
+  city: string;
+  zipcode: string;
+  mobileNumber: string;
+}
+
+export const AUTH_MESSAGES = {
+  invalidLogin: 'Your email or password is incorrect!',
+  existingEmail: 'Email Address already exist!',
+  accountCreated: 'Account Created!',
+  accountDeleted: 'Account Deleted!',
+} as const;
+
 export const LOGIN_NEGATIVE_CASES: LoginValidationCase[] = [
   {
     id: 'TC_AUTH_02',
@@ -36,7 +57,7 @@ export const LOGIN_NEGATIVE_CASES: LoginValidationCase[] = [
     email: 'unregistered_qa_user_999@example.com',
     password: 'WrongPassword@999',
     expectedErrorType: 'invalid-credentials',
-    expectedMessage: 'Your email or password is incorrect!',
+    expectedMessage: AUTH_MESSAGES.invalidLogin,
   },
 ];
 
@@ -86,3 +107,19 @@ export function createUniqueSignupLead() {
   };
 }
 
+export function createUniqueRegistrationProfile(): RegistrationProfile {
+  const lead = createUniqueSignupLead();
+  return {
+    name: lead.name,
+    email: lead.email,
+    password: 'TestUser@123',
+    firstName: 'QA',
+    lastName: 'Candidate',
+    address: '100 Automation Lane',
+    country: 'India',
+    state: 'Uttar Pradesh',
+    city: 'Varanasi',
+    zipcode: '221001',
+    mobileNumber: '9876543210',
+  };
+}
