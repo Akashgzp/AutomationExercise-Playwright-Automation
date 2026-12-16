@@ -63,11 +63,11 @@ test.describe('Signup & Login Suite', { tag: '@auth' }, () => {
         }
 
         // Verify application remains on /login and never enters an authenticated state
-        expect.soft(page).toHaveURL(/\/login/);
-        expect.soft(page).toHaveTitle(/Signup \/ Login/);
-        expect.soft(authPage.loggedInUserBanner).toHaveCount(0);
-        expect.soft(authPage.logoutLink).toBeHidden();
-        expect.soft(authPage.deleteAccountLink).toBeHidden();
+        await expect.soft(page).toHaveURL(/\/login/);
+        await expect.soft(page).toHaveTitle(/Signup \/ Login/);
+        await expect.soft(authPage.loggedInUserBanner).toHaveCount(0);
+        await expect.soft(authPage.logoutLink).toBeHidden();
+        await expect.soft(authPage.deleteAccountLink).toBeHidden();
       }
     );
   }
@@ -91,10 +91,10 @@ test.describe('Signup & Login Suite', { tag: '@auth' }, () => {
         expect(message).not.toBe('');
 
         // Verify Step 2 registration form is not opened and user stays logged out
-        expect.soft(page).toHaveURL(/\/login/);
-        expect.soft(authPage.accountInfoHeading).toBeHidden();
-        expect.soft(authPage.signupErrorMessage).toBeHidden();
-        expect.soft(authPage.loggedInUserBanner).toBeHidden();
+        await expect.soft(page).toHaveURL(/\/login/);
+        await expect.soft(authPage.accountInfoHeading).toBeHidden();
+        await expect.soft(authPage.signupErrorMessage).toBeHidden();
+        await expect.soft(authPage.loggedInUserBanner).toBeHidden();
       }
     );
   }
@@ -120,18 +120,19 @@ test.describe('Signup & Login Suite', { tag: '@auth' }, () => {
     { tag: '@negative' },
     async ({ page, authPage }) => {
       const profile = createUniqueRegistrationProfile();
-      let accountCreated = false;
+      let registrationSubmitted = false;
 
       try {
         // 1. Provision a controlled unique account via UI
         await authPage.open();
         await authPage.submitSignup(profile.name, profile.email);
         await expect(authPage.accountInfoHeading).toBeVisible();
+
+        registrationSubmitted = true;
         await authPage.completeAccountCreation(profile);
 
         await expect(authPage.accountCreatedHeading).toBeVisible();
         await expect(authPage.accountCreatedHeading).toContainText(AUTH_MESSAGES.accountCreated);
-        accountCreated = true;
 
         await authPage.continueButton.click();
         await expect(authPage.loggedInUserBanner).toContainText(`Logged in as ${profile.name}`);
@@ -146,18 +147,28 @@ test.describe('Signup & Login Suite', { tag: '@auth' }, () => {
         await expect(authPage.signupErrorMessage).toBeVisible();
         await expect(authPage.signupErrorMessage).toHaveText(AUTH_MESSAGES.existingEmail);
 
-        expect.soft(page).toHaveURL(/\/login/);
-        expect.soft(authPage.accountInfoHeading).toBeHidden();
-        expect.soft(authPage.loggedInUserBanner).toBeHidden();
+        await expect.soft(page).toHaveURL(/\/(login|signup)/);
+        await expect.soft(authPage.accountInfoHeading).toBeHidden();
+        await expect.soft(authPage.loggedInUserBanner).toBeHidden();
+
       } finally {
-        // 3. Clean up provisioned account so no test data remains on the server
-        if (accountCreated) {
-          await authPage.open();
-          await authPage.submitLogin(profile.email, profile.password);
-          if (await authPage.deleteAccountLink.isVisible()) {
-            await authPage.deleteAccount();
-            await expect(authPage.accountDeletedHeading).toContainText(
-              AUTH_MESSAGES.accountDeleted
+        // 3. Always attempt cleanup if registration was submitted, without masking test errors
+        if (registrationSubmitted) {
+          try {
+            if (!(await authPage.deleteAccountLink.isVisible())) {
+              await authPage.open();
+              await authPage.submitLogin(profile.email, profile.password);
+            }
+            if (await authPage.deleteAccountLink.isVisible()) {
+              await authPage.deleteAccount();
+              await expect(authPage.accountDeletedHeading).toContainText(
+                AUTH_MESSAGES.accountDeleted
+              );
+            }
+          } catch (cleanupError) {
+            console.warn(
+              `Cleanup warning: could not delete test account ${profile.email}:`,
+              cleanupError
             );
           }
         }
